@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>MISSION CONTROL</title>
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wordmark">MISSION<span class="wordmark-accent">CONTROL</span></div>
+  <div class="topbar-right">
+    <div class="streak-badge" id="streakBadge" title="Jours consécutifs avec objectif atteint, toutes boucles confondues">
+      <span class="streak-num" id="streakNum">0</span>
+      <span class="streak-label">JOURS DE STREAK</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab-btn active" data-tab="dashboard">AUJOURD'HUI</button>
+  <button class="tab-btn" data-tab="history">HISTORIQUE</button>
+  <button class="tab-btn" data-tab="settings">RÉGLAGES</button>
+</nav>
+
+<main id="app">
+
+  <!-- ===================== TAB: DASHBOARD ===================== -->
+  <section class="tab-panel active" id="tab-dashboard">
+
+    <!-- Active loop bar -->
+    <div class="card loop-bar" id="loopBar"></div>
+
+    <!-- Daily execution -->
+    <div class="card card-hero" id="dailyExecutionCard"></div>
+
+    <div class="grid-2">
+      <!-- MRR tracker -->
+      <div class="card" id="mrrCard"></div>
+
+      <!-- Validation signal -->
+      <div class="card" id="validationCard"></div>
+    </div>
+
+    <div class="grid-2">
+      <!-- YC quote of the day -->
+      <div class="card" id="quoteCard"></div>
+
+      <!-- Weekly summary -->
+      <div class="card" id="weeklyCard"></div>
+    </div>
+
+    <!-- Insights journal -->
+    <div class="card" id="journalCard"></div>
+
+  </section>
+
+  <!-- ===================== TAB: HISTORY ===================== -->
+  <section class="tab-panel" id="tab-history">
+    <div class="card" id="mrrChartCard"></div>
+    <div class="card" id="loopsTimelineCard"></div>
+    <div class="card" id="journalHistoryCard"></div>
+  </section>
+
+  <!-- ===================== TAB: SETTINGS ===================== -->
+  <section class="tab-panel" id="tab-settings">
+    <div class="card" id="settingsCard"></div>
+    <div class="card danger-zone" id="dangerCard"></div>
+  </section>
+
+</main>
+
+<!-- Modal: new loop -->
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal" id="newLoopModal"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
